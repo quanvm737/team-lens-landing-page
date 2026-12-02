@@ -1,6 +1,6 @@
 import Reveal from './Reveal'
 
-/** Nhãn mono + tiêu đề hai dòng, dòng dưới mang màu nhấn. */
+/** Nhãn nhỏ + tiêu đề hai dòng, dòng dưới mang màu nhấn. Viết thường, không in hoa. */
 export default function SectionHeading({
   label,
   top,
@@ -16,14 +16,14 @@ export default function SectionHeading({
 }) {
   return (
     <Reveal>
-      <p className={`section-label mb-4 ${dark ? 'text-indigo-400' : 'text-indigo-600'}`}>{label}</p>
+      <p className={`section-label mb-3 ${dark ? 'text-indigo-300' : 'text-indigo-700'}`}>{label}</p>
       <h2
         id={id}
-        className={`text-4xl font-black leading-[1.15] tracking-tight md:text-6xl ${dark ? 'text-white' : 'text-ink'}`}
+        className={`text-3xl font-extrabold leading-tight tracking-tight md:text-5xl ${dark ? 'text-white' : 'text-ink'}`}
       >
         {top}
         <br />
-        <span className={dark ? 'text-indigo-400' : 'text-indigo-600'}>{bottom}</span>
+        <span className={dark ? 'text-indigo-300' : 'text-indigo-700'}>{bottom}</span>
       </h2>
     </Reveal>
   )

@@ -22,6 +22,8 @@ html {
 
 body {
   -webkit-font-smoothing: antialiased;
+  font-size: 1.0625rem;
+  line-height: 1.65;
 }
 
 /* Lưới mờ cho các khối nền tối */
@@ -32,9 +34,9 @@ body {
   background-size: 4rem 4rem;
 }
 
-/* Nhãn mono nhỏ ở đầu mỗi khối, ví dụ "01 / Giới thiệu" */
+/* Nhãn nhỏ ở đầu mỗi khối: chữ thường, đủ lớn để đọc */
 .section-label {
-  @apply font-mono text-[11px] uppercase tracking-[0.25em];
+  @apply text-sm font-semibold tracking-wide;
 }
 
 :focus-visible {

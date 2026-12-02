@@ -4,32 +4,33 @@ import { features } from '@/content/landing'
 export default function Features() {
   return (
     <section id="features" aria-labelledby="features-title" className="bg-paper">
-      <div className="mx-auto max-w-6xl px-6 py-24 md:py-28">
-        <div className="mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+        <div className="mb-12">
           <SectionHeading
             id="features-title"
             label={features.label}
             top={features.titleTop}
             bottom={features.titleBottom}
           />
-          <p className="max-w-xs text-sm leading-relaxed text-neutral-600 md:text-right">{features.aside}</p>
         </div>
 
-        <ul className="divide-y divide-neutral-300/70">
-          {features.items.map((f, i) => (
-            <li
-              key={f.tag}
-              className="grid grid-cols-[2rem_1fr] gap-x-4 gap-y-1 py-6 md:grid-cols-[2rem_6rem_1fr_1.2fr] md:items-baseline md:gap-6"
-            >
-              <span className="font-mono text-[10px] text-neutral-400">{String(i + 1).padStart(2, '0')}</span>
-              <span className="hidden text-[10px] font-black uppercase tracking-widest text-indigo-600 md:block">
-                {f.tag}
-              </span>
-              <h3 className="text-base font-bold text-ink">{f.title}</h3>
-              <p className="col-start-2 text-sm leading-relaxed text-neutral-600 md:col-start-auto">{f.body}</p>
-            </li>
+        <div className="grid gap-5 lg:grid-cols-3">
+          {features.groups.map((g, gi) => (
+            <article key={g.title} className="rounded-2xl border border-neutral-200 bg-white p-7">
+              <p className="text-sm font-semibold text-indigo-700">Nhóm {gi + 1}</p>
+              <h3 className="mt-1 text-2xl font-extrabold text-ink">{g.title}</h3>
+              <p className="mt-1 text-neutral-600">{g.lead}</p>
+              <ul className="mt-6 space-y-5 border-t border-neutral-200 pt-6">
+                {g.items.map((it) => (
+                  <li key={it.title}>
+                    <h4 className="font-bold text-ink">{it.title}</h4>
+                    <p className="mt-1 text-[15px] leading-relaxed text-neutral-600">{it.body}</p>
+                  </li>
+                ))}
+              </ul>
+            </article>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   )

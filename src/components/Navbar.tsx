@@ -2,7 +2,7 @@
 
 import { Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { hero, nav } from '@/content/landing'
+import { nav } from '@/content/landing'
 import Logo from './Logo'
 
 export default function Navbar() {
@@ -27,30 +27,30 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6">
         <a href="#home" className="flex items-center gap-2" aria-label="TeamLens, về đầu trang">
           <Logo />
-          <span className="text-lg font-black tracking-tight">TeamLens</span>
+          <span className="text-lg font-extrabold tracking-tight">TeamLens</span>
         </a>
 
         <nav aria-label="Điều hướng chính" className="hidden items-center gap-7 md:flex">
-          {nav.map((item) => (
+          {nav.items.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
-              className="relative text-sm font-medium text-white/70 transition-colors after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:rounded-full after:bg-indigo-400 after:transition-all hover:text-white hover:after:w-full"
+              className="text-[15px] font-medium text-white/80 transition-colors hover:text-white"
             >
               {item.label}
             </a>
           ))}
           <a
             href="#start"
-            className="rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-indigo-400"
+            className="rounded-lg bg-indigo-500 px-4 py-2 text-[15px] font-semibold text-white transition-colors hover:bg-indigo-400"
           >
-            {hero.primaryCta}
+            {nav.cta}
           </a>
         </nav>
 
         <button
           type="button"
-          className="md:hidden"
+          className="-mr-2 p-2 md:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="mobile-nav"
@@ -66,12 +66,12 @@ export default function Navbar() {
           aria-label="Điều hướng chính"
           className="absolute left-3 right-3 top-full mt-2 flex flex-col gap-1 rounded-2xl border border-white/10 bg-black/95 p-4 shadow-2xl md:hidden"
         >
-          {nav.map((item) => (
+          {nav.items.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
               onClick={() => setOpen(false)}
-              className="rounded-lg px-2 py-2.5 text-white/80 hover:bg-white/5 hover:text-white"
+              className="rounded-lg px-2 py-3 text-base text-white/85 hover:bg-white/5 hover:text-white"
             >
               {item.label}
             </a>
@@ -81,7 +81,7 @@ export default function Navbar() {
             onClick={() => setOpen(false)}
             className="mt-2 rounded-lg bg-indigo-500 py-3 text-center font-semibold"
           >
-            {hero.primaryCta}
+            {nav.cta}
           </a>
         </nav>
       )}
