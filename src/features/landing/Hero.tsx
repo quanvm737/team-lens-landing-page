@@ -16,7 +16,8 @@ export default function Hero() {
             {hero.eyebrow}
           </p>
           <h1 className="text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">
-            {hero.titleTop} <span className="text-indigo-300">{hero.titleAccent}</span>
+            <span className="block text-balance">{hero.titleTop}</span>
+            <span className="block text-balance text-indigo-300">{hero.titleAccent}</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/75">{hero.description}</p>
 

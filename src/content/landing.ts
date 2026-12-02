@@ -16,14 +16,13 @@ export const nav = {
     { id: 'screens', label: 'Giao diện' },
     { id: 'features', label: 'Tính năng' },
     { id: 'privacy', label: 'Riêng tư' },
-    { id: 'start', label: 'Bắt đầu' },
   ],
   cta: 'Bắt đầu',
 }
 
 export const hero = {
   eyebrow: 'Dành cho nhóm lập trình dùng AI',
-  titleTop: 'Biết nhóm đang dùng AI viết code ra sao,',
+  titleTop: 'Biết nhóm dùng AI ra sao,',
   titleAccent: 'và ai cần được chỉ thêm.',
   description:
     'TeamLens đọc các cuộc trò chuyện giữa thành viên và trợ lý AI (Claude Code, Codex), tự chấm điểm, rồi chỉ cho trưởng nhóm thấy chỗ cần kèm cặp. Mật khẩu được xóa ngay trên máy từng người.',
